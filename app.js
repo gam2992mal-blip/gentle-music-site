@@ -112,8 +112,10 @@ function applyRelease(data) {
     $("releaseNotesText").textContent = String(d.releaseNotes).trim();
   }
 
-  const apkUrl = String(d.apkUrl || "").trim();
-  const canDownload = d.published !== false && isSafeHttps(apkUrl);
+  const DRIVE_APK_URL = "https://drive.google.com/uc?export=download&id=1pX4-LrYMyPF7TsbEFq-L4MmpjL7I6hg7";
+  const configuredApkUrl = String(d.apkUrl || "").trim();
+  const apkUrl = configuredApkUrl || DRIVE_APK_URL;
+  const canDownload = isSafeHttps(apkUrl) && (d.published !== false || !configuredApkUrl);
   if (canDownload) {
     const btn = $("downloadBtn");
     btn.href = apkUrl;
