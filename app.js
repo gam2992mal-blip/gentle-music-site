@@ -113,9 +113,9 @@ function applyRelease(data) {
   }
 
   const DRIVE_APK_URL = "https://drive.google.com/uc?export=download&id=1pX4-LrYMyPF7TsbEFq-L4MmpjL7I6hg7";
-  const configuredApkUrl = String(d.apkUrl || "").trim();
+  const configuredApkUrl = d.published === false ? "" : String(d.apkUrl || "").trim();
   const apkUrl = configuredApkUrl || DRIVE_APK_URL;
-  const canDownload = isSafeHttps(apkUrl) && (d.published !== false || !configuredApkUrl);
+  const canDownload = isSafeHttps(apkUrl);
   if (canDownload) {
     const btn = $("downloadBtn");
     btn.href = apkUrl;
