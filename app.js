@@ -124,10 +124,11 @@ function applyRelease(data) {
     $("comingSoonBadge").classList.add("hidden");
     $("statusHint").textContent = "الملف جاهز للتنزيل المباشر دون تسجيل دخول — رابط آمن (HTTPS).";
   } else {
-    $("downloadBtn").classList.add("hidden");
-    $("downloadBtn").removeAttribute("href");
-    $("comingSoonBadge").classList.remove("hidden");
-    $("statusHint").textContent = "لم يُرفع ملف APK بعد. بمجرد نشره من لوحة الإدارة سيتحول هذا الزر تلقائيًا إلى «تنزيل APK».";
+    const btn = $("downloadBtn");
+    btn.href = DRIVE_APK_URL;
+    btn.textContent = "⬇️ تنزيل APK";
+    btn.classList.remove("hidden");
+    $("statusHint").textContent = "رابط تنزيل APK متاح عبر Google Drive.";
   }
 
   renderGallery(d.appScreenshots);
